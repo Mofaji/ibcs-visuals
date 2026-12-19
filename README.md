@@ -18,6 +18,7 @@ The repository is a **Power BI project (PBIP)**: report and semantic model are p
 - [About the data](#about-the-data)
 - [How to read the notation](#how-to-read-the-notation)
 - [Limits](#limits)
+- [Release notes](#release-notes)
 - [Licence and contact](#licence-and-contact)
 
 ## Quick start
@@ -57,7 +58,7 @@ Every visual is also embedded in `IBCS.Report/CustomVisuals/`, so the report wor
 | [`ibcsMultiples`](visuals/ibcsMultiples) | IBCS Small Multiples | Grid of identical mini charts on one shared scale |
 | [`ibcsCards`](visuals/ibcsCards) | IBCS KPI Cards | KPI cards with value, absolute and relative variance and a sparkline |
 
-All eight declare no special privileges (no network access). Clicking a mark is built to cross-filter the page, with Ctrl or Shift adding to the selection.
+All eight declare no special privileges (no network access). Clicking a mark cross-filters the page, with Ctrl or Shift adding to the selection. The period chart and the variance bars also take cross-highlights from other visuals: the highlighted part is drawn solid over a faded full value, and the variances are recalculated for that part. Tooltips show values in the chart's unit (thousands or millions).
 
 ## The charts, page by page
 
@@ -316,6 +317,25 @@ Actuals run from January 2024 to September 2026 (the last closed month); budget 
 - Months without actuals show the comparison only, by design.
 - The report uses number formats that follow IBCS practice (thousands, one-decimal percentages) rather than the whole-number style of a typical dashboard.
 - The tree chart (C11) is not part of this report.
+- Accessibility is not complete yet. The visuals do not follow Windows high-contrast mode and cannot be navigated with the keyboard. The grey axis text and the green and red variance figures are below the WCAG AA contrast ratio for small text.
+
+## Release notes
+
+### v1.0
+
+First release.
+
+- **Cross-highlighting:** the period chart and the variance bars draw the highlighted part over a faded full value, and they recalculate the variances for that part. Before this release, the period chart did not change when another visual was clicked.
+- **Tooltips** show values in the chart's unit, for example `25,141` on a USD K chart rather than `25,140,949`.
+- **Zero variances** show `0` and `0.0%` instead of an empty cell. In the T04 waterfall, a zero step sits at the running level.
+- **Label placement:**
+  - Bubble labels no longer overlap each other.
+  - P&L waterfall labels no longer cross the zero line.
+  - Hills-and-valleys and combo labels move off the lines and markers.
+- **Long text:** long category names are shortened with an ellipsis instead of running past the edge, and the scatter's y axis widens to fit large numbers.
+- **Testing:**
+  - All 14 pages were checked in Power BI Desktop.
+  - All eight visuals were run against empty, single-row, all-blank, zero, negative, very large, very small, sparse, long-label and 60-category data at full size and at 90 × 60 px. None of these runs produced an error or a `NaN`.
 
 ## Licence and contact
 
